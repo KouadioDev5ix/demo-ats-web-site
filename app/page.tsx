@@ -101,26 +101,17 @@ export default function Home() {
       {/* ---------- Présentation ---------- */}
       <section className="py-24 sm:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-2">
-          <div data-reveal="left" className="relative mx-auto w-full max-w-sm">
-            <div className="relative aspect-[9/16] overflow-hidden rounded-[2rem] bg-forest-950 shadow-2xl shadow-forest-900/20">
-              <video
-                src="/videos/ats-reel.mp4"
-                poster="/images/realisations/tournee-6.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                controls
-                preload="metadata"
-                aria-label="Vidéo de présentation d’Agri-Topo Services"
-                className="h-full w-full object-cover"
+          <div data-reveal="left" className="relative">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl shadow-forest-900/20">
+              <Image
+                src="/images/realisations/tournee-6.jpg"
+                alt="L’équipe ATS en visite de terrain"
+                fill
+                sizes="(min-width: 1024px) 520px, 100vw"
+                className="object-cover"
               />
-              <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-forest-950/70 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-gold-400" />
-                ATS en vidéo
-              </span>
             </div>
-            <div className="absolute -bottom-8 -right-4 w-56 rounded-2xl bg-white p-5 shadow-xl sm:-right-16">
+            <div className="absolute -bottom-8 -right-4 w-56 rounded-2xl bg-white p-5 shadow-xl sm:-right-8">
               <p className="font-display text-4xl font-semibold text-forest-700">
                 ATS
               </p>
