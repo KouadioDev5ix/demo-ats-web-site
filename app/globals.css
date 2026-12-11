@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+@theme {
+  --color-forest-950: #0a2414;
+  --color-forest-900: #0f3a1f;
+  --color-forest-800: #14502a;
+  --color-forest-700: #186533;
+  --color-forest-600: #1e7c3c;
+  --color-forest-500: #2b9a4c;
+  --color-forest-100: #dff0e2;
+  --color-forest-50: #f0f8f1;
+
+  --color-gold-600: #b8860b;
+  --color-gold-500: #d9a521;
+  --color-gold-400: #e8bf4a;
+  --color-gold-300: #f2d57e;
+  --color-gold-100: #fbf1d3;
+
+  --color-cream: #faf8f1;
+  --color-whatsapp: #25d366;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* ---------- Animations ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+    will-change: opacity, transform;
+  }
+  html.reveal-ready [data-reveal="left"] {
+    transform: translateX(-40px);
+  }
+  html.reveal-ready [data-reveal="right"] {
+    transform: translateX(40px);
+  }
+  html.reveal-ready [data-reveal="zoom"] {
+    transform: scale(0.94);
+  }
+  html.reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Entrée de l'accueil au chargement */
+  .hero-in {
+    animation: hero-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Zoom lent sur les images de bannière */
+  .ken-burns {
+    animation: ken-burns 22s ease-out both;
+  }
+  @keyframes ken-burns {
+    from {
+      transform: scale(1.12);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* Courbes de niveau qui « respirent » lentement */
+  .topo-drift {
+    animation: topo-drift 24s ease-in-out infinite alternate;
+  }
+  @keyframes topo-drift {
+    from {
+      transform: scale(1) translateY(0);
+    }
+    to {
+      transform: scale(1.06) translateY(-14px);
+    }
+  }
+
+  /* Barre de progression de lecture (navigateurs compatibles) */
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes grow-x {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
+.scroll-progress {
+  display: none;
+}
+
+::selection {
+  background: var(--color-gold-300);
+  color: var(--color-forest-950);
+}
